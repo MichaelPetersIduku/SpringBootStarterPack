@@ -4,6 +4,8 @@ import com.test.quickstart.domain.dto.BookDto;
 import com.test.quickstart.domain.entities.BookEntity;
 import com.test.quickstart.mappers.Mapper;
 import com.test.quickstart.services.BookService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -41,9 +43,9 @@ public class BookController {
     }
 
     @GetMapping(path = "/books")
-    public List<BookDto> listBooks() {
-        List<BookEntity> books = bookService.findAll();
-        return books.stream().map(bookEntity -> bookMapper.mapTo(bookEntity)).collect(Collectors.toList());
+    public Page<BookDto> listBooks(Pageable pageable) {
+        Page<BookEntity> books = bookService.findAll(pageable);
+        return books.map(bookMapper::mapTo);
     }
 
     @GetMapping(path = "/books/{isbn}")
